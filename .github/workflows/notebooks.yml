@@ -40,6 +40,8 @@ jobs:
           notebooks/07_day_night_visualization.ipynb
           notebooks/09_webcam.ipynb
           notebooks/10_from_pytorch_wildlife.ipynb
+      - name: Check detection export on a labeled photo
+        run: pytest -q tests/test_detect_folder.py
 
   comm-notebooks:
     # Notebooks 11-15 receive data with sparrow-comm (Python 3.12+), then run MegaDetector on it.
