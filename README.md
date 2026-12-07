@@ -63,10 +63,17 @@ and our species classifiers. We changed three things:
 That leaves this repository with one job: a place to test and play with the SPARROW and AI for
 Good biodiversity toolkits.
 
-**Still on the `PytorchWildlife` package?** You can keep using it: `pip install PytorchWildlife`
-still works, and version 1.3.1 stays on PyPI. It will not get any more updates or fixes, though,
-so we suggest switching to Sparrow Engine now. [Notebook 10](notebooks/10_from_pytorch_wildlife.ipynb)
-shows the Sparrow Engine replacement for each Pytorch-Wildlife class and call.
+**Still on the `PytorchWildlife` package?** Version 1.3.1 is the final release on PyPI.
+For maintained code, [notebook 10](notebooks/10_from_pytorch_wildlife.ipynb) shows how to
+replace the old calls with Sparrow Engine. If you need to run legacy detection code, installing
+1.3.1 alone can succeed but leave the detection module unable to import. The following
+workaround was tested in a clean Python 3.12 environment on Linux:
+
+```bash
+python -m pip install "PytorchWildlife==1.3.1"
+python -m pip install soundfile librosa "setuptools<82"
+python -c "from PytorchWildlife.models import detection"
+```
 
 **Looking for the old code?** The full Pytorch-Wildlife codebase, including the PyTorch models,
 fine-tuning code and Gradio demo, is on the
